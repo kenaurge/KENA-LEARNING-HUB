@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KENA LEARNING HUB — Digital Library</title>
+  <style>
+    :root {
+      --bg: #efebfc;
+      --surface: #ffffff;
+      --primary: #6c4ce6;
+      --primary-light: #8b6ef3;
+      --accent: #9b7df5;
+      --natural: #059669;
+      --natural-bg: #ecfdf5;
+      --social: #d97706;
+      --social-bg: #fffbeb;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+      --border: #e5e0f7;
+      --radius: 18px;
+      --shadow: 0 12px 28px -6px rgba(108, 76, 230, 0.12), 0 4px 10px -2px rgba(108, 76, 230, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: linear-gradient(135deg, #d8cff8 0%, #efebfc 45%, #f6f4ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 44px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #5b3fd6 0%, #7353eb 55%, #9b7df5 100%);
+      color: #fff;
+      padding: 28px 18px 36px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 14px 32px rgba(108, 76, 230, 0.28);
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 720px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: -18px auto 0;
+      padding: 0 14px;
+    }
+
+    .filter-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .seg-group {
+      display: flex;
+      gap: 6px;
+      background: #f3f0fc;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(108, 76, 230, 0.12);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-light);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 12px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .count-badge {
+      background: #efeafd;
+      color: #5b3fd6;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px -6px rgba(108, 76, 230, 0.16);
+    }
+
+    .book-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-level {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #efeafd;
+      color: #5b3fd6;
+    }
+
+    .tag-stream {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-natural {
+      background: var(--natural-bg);
+      color: var(--natural);
+    }
+
+    .tag-social {
+      background: var(--social-bg);
+      color: var(--social);
+    }
+
+    .book-title {
+      margin: 4px 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .book-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pdf-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .pdf-ready {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .pdf-missing {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-open {
+      background: #6c4ce6;
+      color: #fff;
+    }
+
+    .btn-attach {
+      background: #f4f1fe;
+      color: #4c35b5;
+      border: 1px solid #ddd6fe;
+    }
+
+    .reader-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .reader-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-top h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .attach-box {
+      background: #faf8ff;
+      border: 1.5px dashed #b7a6f6;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .attach-box label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .attach-box input[type="text"],
+    .attach-box input[type="file"],
+    .attach-box textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #d5cdf4;
+      background: #fff;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .pdf-viewer {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 16px;
+      background: #f8fafc;
+    }
+
+    .empty-viewer {
+      margin-top: 16px;
+      padding: 26px;
+      text-align: center;
+      background: #faf8ff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .toast {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .toast.ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .toast.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">KENA LEARNING HUB • DIGITAL LIBRARY</div>
+      <h1>Kitaabota Kutaa 1–12 & Kuusaa PDF</h1>
+      <p>Sadarkaa <strong>Primary (1–8)</strong> fi <strong>Secondary (9–12)</strong>, akkasumas <strong>Natural Science</strong> fi <strong>Social Science</strong> adda baasuun kitaaba hundaaf PDF mataa isaa itti hidhaa, kuusaa fi dubbisaa.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filter-card">
+      <div class="filter-top">
+        <strong>Calaltuu Kitaabotaa (Filters)</strong>
+        <input type="text" id="searchInput" class="search-input" placeholder="Maqaa kitaabaa yookaan kutaa barbaadi..." />
+      </div>
+
+      <div class="filter-row">
+        <div>
+          <div style="font-size:0.8rem; font-weight:700; color:#4b5563; margin-bottom:6px;">1. Sadarkaa Barnootaa</div>
+          <div class="seg-group" id="levelGroup">
+            <button class="seg-btn active" data-level="ALL">Hunda (1–12)</button>
+            <button class="seg-btn" data-level="PRIMARY">Primary (1–8)</button>
+            <button class="seg-btn" data-level="SECONDARY">Secondary (9–12)</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.8rem; font-weight:700; color:#4b5563; margin-bottom:6px;">2. Gosa Gurguddaa</div>
+          <div class="seg-group" id="streamGroup">
+            <button class="seg-btn active" data-stream="ALL">Hunda</button>
+            <button class="seg-btn" data-stream="NATURAL">Natural Science</button>
+            <button class="seg-btn" data-stream="SOCIAL">Social Science</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-size:0.8rem; font-weight:700; color:#4b5563; margin-bottom:6px;">3. Kutaa (Grade 1–12)</div>
+        <div class="pill-row" id="gradePills"></div>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 id="catalogTitle">Kitaabota Hunda (Kutaa 1–12)</h2>
+      <span class="count-badge" id="bookCount">0 Books</span>
+    </div>
+
+    <section class="books-grid" id="booksGrid"></section>
+
+    <section class="reader-card" id="readerSection">
+      <div class="reader-top">
+        <div>
+          <h3 id="selectedBookTitle">Kitaaba Filadhu</h3>
+          <div id="selectedBookMeta" style="font-size:0.85rem; color:var(--muted); margin-top:4px;">
+            Kitaaba kamuu irratti "PDF Bani / Ilaali" yookaan "PDF Itti Hidhi" cuqaasaa.
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="externalPdfBtn" class="btn btn-open" style="display:none;" target="_blank" rel="noopener noreferrer">Tab Haaraa Irratti Bani</a>
+          <button id="removePdfBtn" class="btn btn-attach" style="display:none; color:#b91c1c; border-color:#fca5a5;">PDF Haqi</button>
+        </div>
+      </div>
+
+      <div class="attach-box" id="attachBox" style="display:none;">
+        <div>
+          <label for="pdfLinkInput">Liinkii PDF (Google Drive / URL)</label>
+          <input type="text" id="pdfLinkInput" placeholder="https://drive.google.com/file/d/.../preview" />
+        </div>
+        <div>
+          <label for="pdfUploadInput">Yookaan Faayilii PDF Bilbila/PC Irraa</label>
+          <input type="file" id="pdfUploadInput" accept="application/pdf" />
+        </div>
+        <div>
+          <button id="saveLinkBtn" class="btn btn-open" style="width:100%;">Liinkii PDF Ol-kaa'i</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+
+      <div id="emptyViewer" class="empty-viewer">
+        Kitaaba tokko filadhaa — PDF mataa isaa (liinkii Google Drive yookaan faayilii PDF) itti hidhuun asuma irratti dubbisuu dandeessu.
+      </div>
+      <iframe id="pdfViewer" class="pdf-viewer" style="display:none;" title="Book PDF Viewer"></iframe>
+    </section>
+
+    <section class="reader-card" id="postsSection">
+      <div class="reader-top">
+        <div>
+          <h3>📢 Beeksisa & Post Weebsaayitii</h3>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;">
+            Beeksisa barattootaaf yookaan odeeffannoo haaraa asirratti maxxansaa.
+          </div>
+        </div>
+      </div>
+
+      <div class="attach-box" style="grid-template-columns: 1fr;">
+        <div>
+          <label for="postTitleInput">Mata-duree Post</label>
+          <input type="text" id="postTitleInput" placeholder="Fakkeenya: Kitaabonni Kutaa 9–12 Qophaa'aniiru!" />
+        </div>
+        <div>
+          <label for="postBodyInput">Barreeffama Beeksisa / Post</label>
+          <textarea id="postBodyInput" rows="3" placeholder="Ergaa yookaan beeksisa keessan asitti barreessaa..."></textarea>
+        </div>
+        <div>
+          <button id="publishPostBtn" class="btn btn-open" style="width:100%;">Post Maxxansi</button>
+        </div>
+      </div>
+
+      <div id="postsList" style="display:grid; gap:12px; margin-top:16px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const BOOKS = [
+      { id: "g1-oromo", grade: 1, level: "PRIMARY", stream: "SOCIAL", title: "Grade 1 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g1-amh", grade: 1, level: "PRIMARY", stream: "SOCIAL", title: "Grade 1 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g1-eng", grade: 1, level: "PRIMARY", stream: "SOCIAL", title: "Grade 1 English", subject: "English", pdfUrl: "" },
+      { id: "g1-math", grade: 1, level: "PRIMARY", stream: "NATURAL", title: "Grade 1 Mathematics / Herrega", subject: "Mathematics", pdfUrl: "" },
+      { id: "g1-env", grade: 1, level: "PRIMARY", stream: "SOCIAL", title: "Grade 1 Environmental Science", subject: "Environmental Science", pdfUrl: "" },
+      { id: "g1-hpe", grade: 1, level: "PRIMARY", stream: "NATURAL", title: "Grade 1 Health & Physical Education", subject: "HPE", pdfUrl: "" },
+
+      { id: "g2-oromo", grade: 2, level: "PRIMARY", stream: "SOCIAL", title: "Grade 2 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g2-amh", grade: 2, level: "PRIMARY", stream: "SOCIAL", title: "Grade 2 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g2-eng", grade: 2, level: "PRIMARY", stream: "SOCIAL", title: "Grade 2 English", subject: "English", pdfUrl: "" },
+      { id: "g2-math", grade: 2, level: "PRIMARY", stream: "NATURAL", title: "Grade 2 Mathematics / Herrega", subject: "Mathematics", pdfUrl: "" },
+      { id: "g2-env", grade: 2, level: "PRIMARY", stream: "SOCIAL", title: "Grade 2 Environmental Science", subject: "Environmental Science", pdfUrl: "" },
+      { id: "g2-hpe", grade: 2, level: "PRIMARY", stream: "NATURAL", title: "Grade 2 Health & Physical Education", subject: "HPE", pdfUrl: "" },
+
+      { id: "g3-oromo", grade: 3, level: "PRIMARY", stream: "SOCIAL", title: "Grade 3 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g3-amh", grade: 3, level: "PRIMARY", stream: "SOCIAL", title: "Grade 3 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g3-eng", grade: 3, level: "PRIMARY", stream: "SOCIAL", title: "Grade 3 English", subject: "English", pdfUrl: "" },
+      { id: "g3-math", grade: 3, level: "PRIMARY", stream: "NATURAL", title: "Grade 3 Mathematics / Herrega", subject: "Mathematics", pdfUrl: "" },
+      { id: "g3-env", grade: 3, level: "PRIMARY", stream: "SOCIAL", title: "Grade 3 Environmental Science", subject: "Environmental Science", pdfUrl: "" },
+      { id: "g3-hpe", grade: 3, level: "PRIMARY", stream: "NATURAL", title: "Grade 3 Health & Physical Education", subject: "HPE", pdfUrl: "" },
+
+      { id: "g4-oromo", grade: 4, level: "PRIMARY", stream: "SOCIAL", title: "Grade 4 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g4-amh", grade: 4, level: "PRIMARY", stream: "SOCIAL", title: "Grade 4 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g4-eng", grade: 4, level: "PRIMARY", stream: "SOCIAL", title: "Grade 4 English", subject: "English", pdfUrl: "" },
+      { id: "g4-math", grade: 4, level: "PRIMARY", stream: "NATURAL", title: "Grade 4 Mathematics / Herrega", subject: "Mathematics", pdfUrl: "" },
+      { id: "g4-env", grade: 4, level: "PRIMARY", stream: "SOCIAL", title: "Grade 4 Environmental Science", subject: "Environmental Science", pdfUrl: "" },
+      { id: "g4-hpe", grade: 4, level: "PRIMARY", stream: "NATURAL", title: "Grade 4 Health & Physical Education", subject: "HPE", pdfUrl: "" },
+
+      { id: "g5-oromo", grade: 5, level: "PRIMARY", stream: "SOCIAL", title: "Grade 5 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g5-amh", grade: 5, level: "PRIMARY", stream: "SOCIAL", title: "Grade 5 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g5-eng", grade: 5, level: "PRIMARY", stream: "SOCIAL", title: "Grade 5 English", subject: "English", pdfUrl: "" },
+      { id: "g5-math", grade: 5, level: "PRIMARY", stream: "NATURAL", title: "Grade 5 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g5-sci", grade: 5, level: "PRIMARY", stream: "NATURAL", title: "Grade 5 Environmental / Integrated Science", subject: "Science", pdfUrl: "" },
+      { id: "g5-soc", grade: 5, level: "PRIMARY", stream: "SOCIAL", title: "Grade 5 Social Studies", subject: "Social Studies", pdfUrl: "" },
+      { id: "g5-civ", grade: 5, level: "PRIMARY", stream: "SOCIAL", title: "Grade 5 Citizenship Education", subject: "Civics", pdfUrl: "" },
+
+      { id: "g6-oromo", grade: 6, level: "PRIMARY", stream: "SOCIAL", title: "Grade 6 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g6-amh", grade: 6, level: "PRIMARY", stream: "SOCIAL", title: "Grade 6 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g6-eng", grade: 6, level: "PRIMARY", stream: "SOCIAL", title: "Grade 6 English", subject: "English", pdfUrl: "" },
+      { id: "g6-math", grade: 6, level: "PRIMARY", stream: "NATURAL", title: "Grade 6 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g6-sci", grade: 6, level: "PRIMARY", stream: "NATURAL", title: "Grade 6 Environmental / Integrated Science", subject: "Science", pdfUrl: "" },
+      { id: "g6-soc", grade: 6, level: "PRIMARY", stream: "SOCIAL", title: "Grade 6 Social Studies", subject: "Social Studies", pdfUrl: "" },
+      { id: "g6-civ", grade: 6, level: "PRIMARY", stream: "SOCIAL", title: "Grade 6 Citizenship Education", subject: "Civics", pdfUrl: "" },
+
+      { id: "g7-oromo", grade: 7, level: "PRIMARY", stream: "SOCIAL", title: "Grade 7 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g7-amh", grade: 7, level: "PRIMARY", stream: "SOCIAL", title: "Grade 7 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g7-eng", grade: 7, level: "PRIMARY", stream: "SOCIAL", title: "Grade 7 English", subject: "English", pdfUrl: "" },
+      { id: "g7-math", grade: 7, level: "PRIMARY", stream: "NATURAL", title: "Grade 7 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g7-gsci", grade: 7, level: "PRIMARY", stream: "NATURAL", title: "Grade 7 General Science", subject: "General Science", pdfUrl: "" },
+      { id: "g7-it", grade: 7, level: "PRIMARY", stream: "NATURAL", title: "Grade 7 Information Technology (IT)", subject: "IT", pdfUrl: "" },
+      { id: "g7-soc", grade: 7, level: "PRIMARY", stream: "SOCIAL", title: "Grade 7 Social Studies", subject: "Social Studies", pdfUrl: "" },
+      { id: "g7-civ", grade: 7, level: "PRIMARY", stream: "SOCIAL", title: "Grade 7 Citizenship Education", subject: "Civics", pdfUrl: "" },
+      { id: "g7-cte", grade: 7, level: "PRIMARY", stream: "NATURAL", title: "Grade 7 Career & Technical Education", subject: "CTE", pdfUrl: "" },
+
+      { id: "g8-oromo", grade: 8, level: "PRIMARY", stream: "SOCIAL", title: "Grade 8 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g8-amh", grade: 8, level: "PRIMARY", stream: "SOCIAL", title: "Grade 8 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g8-eng", grade: 8, level: "PRIMARY", stream: "SOCIAL", title: "Grade 8 English", subject: "English", pdfUrl: "" },
+      { id: "g8-math", grade: 8, level: "PRIMARY", stream: "NATURAL", title: "Grade 8 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g8-gsci", grade: 8, level: "PRIMARY", stream: "NATURAL", title: "Grade 8 General Science", subject: "General Science", pdfUrl: "" },
+      { id: "g8-it", grade: 8, level: "PRIMARY", stream: "NATURAL", title: "Grade 8 Information Technology (IT)", subject: "IT", pdfUrl: "" },
+      { id: "g8-soc", grade: 8, level: "PRIMARY", stream: "SOCIAL", title: "Grade 8 Social Studies", subject: "Social Studies", pdfUrl: "" },
+      { id: "g8-civ", grade: 8, level: "PRIMARY", stream: "SOCIAL", title: "Grade 8 Citizenship Education", subject: "Civics", pdfUrl: "" },
+      { id: "g8-cte", grade: 8, level: "PRIMARY", stream: "NATURAL", title: "Grade 8 Career & Technical Education", subject: "CTE", pdfUrl: "" },
+
+      { id: "g9-eng", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 English", subject: "English", pdfUrl: "" },
+      { id: "g9-oromo", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g9-amh", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g9-math", grade: 9, level: "SECONDARY", stream: "NATURAL", title: "Grade 9 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g9-bio", grade: 9, level: "SECONDARY", stream: "NATURAL", title: "Grade 9 Biology", subject: "Biology", pdfUrl: "" },
+      { id: "g9-chem", grade: 9, level: "SECONDARY", stream: "NATURAL", title: "Grade 9 Chemistry", subject: "Chemistry", pdfUrl: "" },
+      { id: "g9-phy", grade: 9, level: "SECONDARY", stream: "NATURAL", title: "Grade 9 Physics", subject: "Physics", pdfUrl: "" },
+      { id: "g9-it", grade: 9, level: "SECONDARY", stream: "NATURAL", title: "Grade 9 Information Technology (IT)", subject: "IT", pdfUrl: "" },
+      { id: "g9-hist", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 History", subject: "History", pdfUrl: "" },
+      { id: "g9-geo", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 Geography", subject: "Geography", pdfUrl: "" },
+      { id: "g9-civ", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 Citizenship Education", subject: "Civics", pdfUrl: "" },
+      { id: "g9-econ", grade: 9, level: "SECONDARY", stream: "SOCIAL", title: "Grade 9 Economics", subject: "Economics", pdfUrl: "" },
+
+      { id: "g10-eng", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 English", subject: "English", pdfUrl: "" },
+      { id: "g10-oromo", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 Afaan Oromoo", subject: "Afaan Oromoo", pdfUrl: "" },
+      { id: "g10-amh", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 አማርኛ (Amharic)", subject: "Amharic", pdfUrl: "" },
+      { id: "g10-math", grade: 10, level: "SECONDARY", stream: "NATURAL", title: "Grade 10 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g10-bio", grade: 10, level: "SECONDARY", stream: "NATURAL", title: "Grade 10 Biology", subject: "Biology", pdfUrl: "" },
+      { id: "g10-chem", grade: 10, level: "SECONDARY", stream: "NATURAL", title: "Grade 10 Chemistry", subject: "Chemistry", pdfUrl: "" },
+      { id: "g10-phy", grade: 10, level: "SECONDARY", stream: "NATURAL", title: "Grade 10 Physics", subject: "Physics", pdfUrl: "" },
+      { id: "g10-it", grade: 10, level: "SECONDARY", stream: "NATURAL", title: "Grade 10 Information Technology (IT)", subject: "IT", pdfUrl: "" },
+      { id: "g10-hist", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 History", subject: "History", pdfUrl: "" },
+      { id: "g10-geo", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 Geography", subject: "Geography", pdfUrl: "" },
+      { id: "g10-civ", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 Citizenship Education", subject: "Civics", pdfUrl: "" },
+      { id: "g10-econ", grade: 10, level: "SECONDARY", stream: "SOCIAL", title: "Grade 10 Economics", subject: "Economics", pdfUrl: "" },
+
+      { id: "g11-eng", grade: 11, level: "SECONDARY", stream: "SOCIAL", title: "Grade 11 English", subject: "English", pdfUrl: "" },
+      { id: "g11-math", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g11-bio", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Biology", subject: "Biology", pdfUrl: "" },
+      { id: "g11-chem", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Chemistry", subject: "Chemistry", pdfUrl: "" },
+      { id: "g11-phy", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Physics", subject: "Physics", pdfUrl: "" },
+      { id: "g11-it", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Information Technology (IT)", subject: "IT", pdfUrl: "" },
+      { id: "g11-td", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Technical Drawing", subject: "Technical Drawing", pdfUrl: "" },
+      { id: "g11-agri", grade: 11, level: "SECONDARY", stream: "NATURAL", title: "Grade 11 Agriculture", subject: "Agriculture", pdfUrl: "" },
+      { id: "g11-hist", grade: 11, level: "SECONDARY", stream: "SOCIAL", title: "Grade 11 History", subject: "History", pdfUrl: "" },
+      { id: "g11-geo", grade: 11, level: "SECONDARY", stream: "SOCIAL", title: "Grade 11 Geography", subject: "Geography", pdfUrl: "" },
+      { id: "g11-econ", grade: 11, level: "SECONDARY", stream: "SOCIAL", title: "Grade 11 Economics", subject: "Economics", pdfUrl: "" },
+      { id: "g11-bus", grade: 11, level: "SECONDARY", stream: "SOCIAL", title: "Grade 11 General Business", subject: "Business", pdfUrl: "" },
+
+      { id: "g12-eng", grade: 12, level: "SECONDARY", stream: "SOCIAL", title: "Grade 12 English", subject: "English", pdfUrl: "" },
+      { id: "g12-math", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Mathematics", subject: "Mathematics", pdfUrl: "" },
+      { id: "g12-bio", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Biology", subject: "Biology", pdfUrl: "" },
+      { id: "g12-chem", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Chemistry", subject: "Chemistry", pdfUrl: "" },
+      { id: "g12-phy", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Physics", subject: "Physics", pdfUrl: "" },
+      { id: "g12-it", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Information Technology (IT)", subject: "IT", pdfUrl: "" },
+      { id: "g12-td", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Technical Drawing", subject: "Technical Drawing", pdfUrl: "" },
+      { id: "g12-agri", grade: 12, level: "SECONDARY", stream: "NATURAL", title: "Grade 12 Agriculture", subject: "Agriculture", pdfUrl: "" },
+      { id: "g12-hist", grade: 12, level: "SECONDARY", stream: "SOCIAL", title: "Grade 12 History", subject: "History", pdfUrl: "" },
+      { id: "g12-geo", grade: 12, level: "SECONDARY", stream: "SOCIAL", title: "Grade 12 Geography", subject: "Geography", pdfUrl: "" },
+      { id: "g12-econ", grade: 12, level: "SECONDARY", stream: "SOCIAL", title: "Grade 12 Economics", subject: "Economics", pdfUrl: "" },
+      { id: "g12-bus", grade: 12, level: "SECONDARY", stream: "SOCIAL", title: "Grade 12 General Business", subject: "Business", pdfUrl: "" }
+    ];
+
+    const DB_NAME = "KenaHubLibraryDB";
+    const STORE_NAME = "bookFiles";
+    let db = null;
+
+    function initDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, { keyPath: "bookId" });
+            }
+          };
+          req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    function saveFileToDB(bookId, file) {
+      return new Promise((resolve, reject) => {
+        if (!db) return reject(new Error("Kuusaan bilbila irratti hin banamne"));
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put({ bookId, file, name: file.name });
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function getFileFromDB(bookId) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        try {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get(bookId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    function deleteFileFromDB(bookId) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete(bookId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (_) {
+          resolve();
+        }
+      });
+    }
+
+    function getSavedFileIds() {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        try {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).getAllKeys();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (_) {
+          resolve([]);
+        }
+      });
+    }
+
+    const STORAGE_LINKS_KEY = "kena_hub_book_links_v1";
+    let customLinks = {};
+    try {
+      customLinks = JSON.parse(localStorage.getItem(STORAGE_LINKS_KEY) || "{}");
+    } catch (_) {
+      customLinks = {};
+    }
+
+    let state = {
+      level: "ALL",
+      stream: "ALL",
+      grade: "ALL",
+      search: "",
+      selectedBookId: null,
+      activeBlobUrl: null
+    };
+
+    const gradePills = document.getElementById("gradePills");
+    const booksGrid = document.getElementById("booksGrid");
+    const bookCount = document.getElementById("bookCount");
+    const catalogTitle = document.getElementById("catalogTitle");
+    const searchInput = document.getElementById("searchInput");
+
+    const selectedBookTitle = document.getElementById("selectedBookTitle");
+    const selectedBookMeta = document.getElementById("selectedBookMeta");
+    const attachBox = document.getElementById("attachBox");
+    const pdfLinkInput = document.getElementById("pdfLinkInput");
+    const pdfUploadInput = document.getElementById("pdfUploadInput");
+    const saveLinkBtn = document.getElementById("saveLinkBtn");
+    const removePdfBtn = document.getElementById("removePdfBtn");
+    const externalPdfBtn = document.getElementById("externalPdfBtn");
+    const pdfViewer = document.getElementById("pdfViewer");
+    const emptyViewer = document.getElementById("emptyViewer");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg, isError = false) {
+      toast.textContent = msg;
+      toast.className = isError ? "toast err" : "toast ok";
+    }
+
+    function normalizeGoogleDriveUrl(url) {
+      if (!url) return "";
+      const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/file/d/${match[1]}/preview`;
+      }
+      return url;
+    }
+
+    function getBookLink(book) {
+      return customLinks[book.id] || book.pdfUrl || "";
+    }
+
+    function renderGradePills() {
+      gradePills.innerHTML = "";
+      const grades = ["ALL", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+      grades.forEach((g) => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn" + (String(state.grade) === String(g) ? " active" : "");
+        btn.textContent = g === "ALL" ? "Kutaa Hunda" : `Grade ${g}`;
+        btn.onclick = () => {
+          state.grade = g;
+          renderGradePills();
+          renderBooks();
+        };
+        gradePills.appendChild(btn);
+      });
+    }
+
+    function getFilteredBooks() {
+      return BOOKS.filter((b) => {
+        if (state.level !== "ALL" && b.level !== state.level) return false;
+        if (state.stream !== "ALL" && b.stream !== state.stream) return false;
+        if (state.grade !== "ALL" && Number(state.grade) !== b.grade) return false;
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          const hay = `${b.title} ${b.subject} grade ${b.grade} ${b.level} ${b.stream}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    async function renderBooks() {
+      const filtered = getFilteredBooks();
+      const uploadedIds = await getSavedFileIds();
+
+      bookCount.textContent = `${filtered.length} Books`;
+      const levelLabel = state.level === "ALL" ? "Kutaa 1–12" : state.level === "PRIMARY" ? "Primary (1–8)" : "Secondary (9–12)";
+      const streamLabel = state.stream === "ALL" ? "" : ` • ${state.stream === "NATURAL" ? "Natural Science" : "Social Science"}`;
+      catalogTitle.textContent = `Kitaabota (${levelLabel}${streamLabel})`;
+
+      booksGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        booksGrid.innerHTML = `<div class="book-card" style="grid-column:1/-1; text-align:center;">Kitaabni calallii kanaan wal-simatu hin argamne.</div>`;
+        return;
+      }
+
+      filtered.forEach((book) => {
+        const link = getBookLink(book);
+        const hasUploadedFile = uploadedIds.includes(book.id);
+        const hasPdf = Boolean(link || hasUploadedFile);
+
+        const streamClass = book.stream === "NATURAL" ? "tag-natural" : "tag-social";
+        const streamText = book.stream === "NATURAL" ? "Natural Science" : "Social Science";
+        const levelText = book.level === "PRIMARY" ? "Primary" : "Secondary";
+
+        const card = document.createElement("article");
+        card.className = "book-card";
+        card.innerHTML = `
+          <div>
+            <div class="book-top">
+              <span class="tag-level">${levelText} • Grade ${book.grade}</span>
+              <span class="tag-stream ${streamClass}">${streamText}</span>
+            </div>
+            <h3 class="book-title">${book.title}</h3>
+            <div class="book-meta">Gosa: ${book.subject}</div>
+            <span class="pdf-status ${hasPdf ? "pdf-ready" : "pdf-missing"}">
+              ${hasUploadedFile ? "✓ Faayilii PDF Ol-kaa'ame" : link ? "✓ Liinkii PDF Qaba" : "○ PDF Hin Hidhamne"}
+            </span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-open" data-action="open" data-id="${book.id}">${hasPdf ? "PDF Bani" : "Ilaali"}</button>
+            <button class="btn btn-attach" data-action="attach" data-id="${book.id}">PDF Itti Hidhi</button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="open"]').onclick = () => openBook(book.id, true);
+        card.querySelector('[data-action="attach"]').onclick = () => openBook(book.id, false);
+
+        booksGrid.appendChild(card);
+      });
+    }
+
+    async function openBook(bookId, focusViewer = true) {
+      const book = BOOKS.find((b) => b.id === bookId);
+      if (!book) return;
+
+      state.selectedBookId = book.id;
+      toast.style.display = "none";
+
+      const levelText = book.level === "PRIMARY" ? "Primary (Kutaa 1–8)" : "Secondary (Kutaa 9–12)";
+      const streamText = book.stream === "NATURAL" ? "Natural Science" : "Social Science";
+
+      selectedBookTitle.textContent = book.title;
+      selectedBookMeta.textContent = `${levelText} • Grade ${book.grade} • ${streamText}`;
+      attachBox.style.display = "grid";
+
+      const storedLink = getBookLink(book);
+      pdfLinkInput.value = storedLink;
+      pdfUploadInput.value = "";
+
+      if (state.activeBlobUrl) {
+        URL.revokeObjectURL(state.activeBlobUrl);
+        state.activeBlobUrl = null;
+      }
+
+      const dbFile = await getFileFromDB(book.id);
+      let viewerSrc = "";
+
+      if (dbFile && dbFile.file) {
+        state.activeBlobUrl = URL.createObjectURL(dbFile.file);
+        viewerSrc = state.activeBlobUrl;
+        removePdfBtn.style.display = "inline-block";
+      } else if (storedLink) {
+        viewerSrc = normalizeGoogleDriveUrl(storedLink);
+        removePdfBtn.style.display = "inline-block";
+      } else {
+        removePdfBtn.style.display = "none";
+      }
+
+      if (viewerSrc) {
+        pdfViewer.src = viewerSrc;
+        pdfViewer.style.display = "block";
+        emptyViewer.style.display = "none";
+        externalPdfBtn.href = viewerSrc;
+        externalPdfBtn.style.display = "inline-block";
+      } else {
+        pdfViewer.src = "";
+        pdfViewer.style.display = "none";
+        emptyViewer.style.display = "block";
+        emptyViewer.textContent = `Kitaaba "${book.title}" irratti PDF hin hidhamne. Liinkii PDF Google Drive yookaan faayilii PDF bilbila keessan irraa olitti galchaa.`;
+        externalPdfBtn.style.display = "none";
+      }
+
+      if (focusViewer) {
+        document.getElementById("readerSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    saveLinkBtn.addEventListener("click", async () => {
+      if (!state.selectedBookId) return;
+      const val = pdfLinkInput.value.trim();
+      customLinks[state.selectedBookId] = val;
+      try {
+        localStorage.setItem(STORAGE_LINKS_KEY, JSON.stringify(customLinks));
+      } catch (_) {}
+      showToast("Liinkiin PDF kitaaba kanaaf ol-kaa'ameera!");
+      await renderBooks();
+      await openBook(state.selectedBookId, false);
+    });
+
+    pdfUploadInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || !state.selectedBookId) return;
+      if (file.type !== "application/pdf") {
+        showToast("Maaloo faayilii PDF qofa filadhaa.", true);
+        return;
+      }
+      try {
+        await saveFileToDB(state.selectedBookId, file);
+        showToast(`Faayiliin "${file.name}" ol-kaa'ameera!`);
+      } catch (err) {
+        showToast(err.message || "PDF ol-kaa'uu hin dandeenye.", true);
+      }
+      await renderBooks();
+      await openBook(state.selectedBookId, false);
+    });
+
+    removePdfBtn.addEventListener("click", async () => {
+      if (!state.selectedBookId) return;
+      delete customLinks[state.selectedBookId];
+      try {
+        localStorage.setItem(STORAGE_LINKS_KEY, JSON.stringify(customLinks));
+      } catch (_) {}
+      await deleteFileFromDB(state.selectedBookId);
+      showToast("PDF kitaaba kanaa haqameera.");
+      await renderBooks();
+      await openBook(state.selectedBookId, false);
+    });
+
+    document.querySelectorAll("#levelGroup .seg-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#levelGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.level = btn.dataset.level;
+        renderBooks();
+      };
+    });
+
+    document.querySelectorAll("#streamGroup .seg-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#streamGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.stream = btn.dataset.stream;
+        renderBooks();
+      };
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderBooks();
+    });
+
+    const POSTS_STORAGE_KEY = "kena_hub_website_posts_v1";
+    const postTitleInput = document.getElementById("postTitleInput");
+    const postBodyInput = document.getElementById("postBodyInput");
+    const publishPostBtn = document.getElementById("publishPostBtn");
+    const postsList = document.getElementById("postsList");
+
+    function getSavedPosts() {
+      try {
+        const raw = localStorage.getItem(POSTS_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return [
+        {
+          id: "welcome-post",
+          title: "Baga Nagaan Dhuftan — KENA LEARNING HUB",
+          body: "Kitaabota kutaa 1–12 (Primary & Secondary | Natural & Social) bakka tokkootti qindeessuu fi dubbisuuf asitti fayyadamaa.",
+          date: new Date().toLocaleDateString()
+        }
+      ];
+    }
+
+    function savePosts(posts) {
+      try {
+        localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(posts));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPosts() {
+      const posts = getSavedPosts();
+      postsList.innerHTML = "";
+
+      if (posts.length === 0) {
+        postsList.innerHTML = `<div class="empty-viewer">Posti maxxanfame hin jiru. Kan jalqabaa olitti barreessaa maxxansaa.</div>`;
+        return;
+      }
+
+      posts.forEach((post) => {
+        const item = document.createElement("article");
+        item.style.cssText = "background:#faf8ff; border:1px solid var(--border); border-radius:14px; padding:14px;";
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div>
+              <strong style="font-size:1rem; color:var(--text);">${escapeHtml(post.title)}</strong>
+              <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${escapeHtml(post.date)}</div>
+            </div>
+            <button class="btn btn-attach" data-delete-post="${post.id}" style="padding:6px 10px; font-size:0.78rem; color:#b91c1c; border-color:#fca5a5;">Haqi</button>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.9rem; line-height:1.45; color:#334155; white-space:pre-line;">${escapeHtml(post.body)}</p>
+        `;
+        item.querySelector("[data-delete-post]").onclick = () => {
+          const updated = getSavedPosts().filter((p) => p.id !== post.id);
+          savePosts(updated);
+          renderPosts();
+        };
+        postsList.appendChild(item);
+      });
+    }
+
+    publishPostBtn.addEventListener("click", () => {
+      const title = postTitleInput.value.trim();
+      const body = postBodyInput.value.trim();
+      if (!title || !body) {
+        alert("Maaloo mata-duree fi barreeffama post lamaanuu guutaa.");
+        return;
+      }
+      const posts = getSavedPosts();
+      posts.unshift({
+        id: "post-" + Date.now(),
+        title,
+        body,
+        date: new Date().toLocaleDateString()
+      });
+      savePosts(posts);
+      postTitleInput.value = "";
+      postBodyInput.value = "";
+      renderPosts();
+    });
+
+    renderGradePills();
+    renderPosts();
+    initDB().then(renderBooks);
+  </script>
+</body>
+</html>
